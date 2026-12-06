@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Details | Kanchan Joshi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<main class="project-detail">
+
+  <a href="index.html#projects" class="back-link">← Back to Projects</a>
+
+  <p class="eyebrow">PROJECT SHOWCASE</p>
+
+  <h1 id="projectTitle">Project Details</h1>
+
+  <p class="detail-description" id="projectDescription"></p>
+
+  <div class="detail-panel">
+
+    <p class="eyebrow">ABOUT THE PROJECT</p>
+    <p id="projectAbout"></p>
+
+    <h2>Technologies Used</h2>
+    <div class="detail-tags" id="projectTechnologies"></div>
+
+    <h2>What I Worked On</h2>
+    <ul id="projectWork"></ul>
+
+  </div>
+
+  <a href="index.html#projects" class="btn primary-btn">← Explore More Projects</a>
+
+</main>
+
+<script>
+
+const projects = {
+
+  career: {
+    title: "Career Guidance System",
+    description: "A web-based platform designed to help users explore career options.",
+    about: "This project focuses on providing career suggestions and supporting users in making informed career decisions through a simple web interface.",
+    technologies: ["HTML", "PHP", "MySQL"],
+    work: [
+      "Created the web interface.",
+      "Worked on career suggestion features.",
+      "Used MySQL for database-related work."
+    ]
+  },
+
+  erp: {
+    title: "Student ERP Management System",
+    description: "A system for managing student academic information.",
+    about: "This project focuses on managing student records, attendance and academic results in one place.",
+    technologies: ["HTML", "CSS", "Database Concepts"],
+    work: [
+      "Designed student management screens.",
+      "Worked on attendance and marks management.",
+      "Organized student records."
+    ]
+  },
+
+  sales: {
+    title: "Sales Forecasting System",
+    description: "A beginner-level project based on sales data and trends.",
+    about: "This project explores sales records and helps understand patterns and trends in the available data.",
+    technologies: ["Python"],
+    work: [
+      "Worked with sales records.",
+      "Explored sales trends.",
+      "Practised basic data analysis."
+    ]
+  },
+
+  student: {
+    title: "Student Management System",
+    description: "A record management project developed using C programming.",
+    about: "This project focuses on storing and managing student information using file handling.",
+    technologies: ["C Programming", "File Handling"],
+    work: [
+      "Practised file handling in C.",
+      "Worked on student record management.",
+      "Implemented basic record operations."
+    ]
+  }
+
+};
+
+const key = new URLSearchParams(window.location.search).get("project");
+const project = projects[key] || projects.career;
+
+document.title = project.title + " | Kanchan Joshi";
+
+document.getElementById("projectTitle").textContent = project.title;
+document.getElementById("projectDescription").textContent = project.description;
+document.getElementById("projectAbout").textContent = project.about;
+
+const technologyContainer = document.getElementById("projectTechnologies");
+
+project.technologies.forEach(technology => {
+  const tag = document.createElement("span");
+  tag.textContent = technology;
+  technologyContainer.appendChild(tag);
+});
+
+const workContainer = document.getElementById("projectWork");
+
+project.work.forEach(workItem => {
+  const item = document.createElement("li");
+  item.textContent = workItem;
+  workContainer.appendChild(item);
+});
+
+</script>
+
+</body>
+</html>
